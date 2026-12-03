@@ -1,47 +1,14 @@
 <% if (theme.aplayer && theme.aplayer.enable) { %>
-<button id="load-music" type="button" style="position:fixed;bottom:16px;left:16px;z-index:9999;padding:8px 14px;border:1px solid #8aa4b2;border-radius:20px;background:#243947;color:#fff;cursor:pointer">♫ 加载音乐</button>
-<script>
-(function () {
-  var button = document.getElementById('load-music');
-  var player;
-  function script(src) {
-    return new Promise(function (resolve, reject) {
-      var el = document.createElement('script');
-      el.src = src;
-      el.onload = resolve;
-      el.onerror = function () { el.remove(); reject(new Error('音乐资源加载失败')); };
-      document.body.appendChild(el);
-    });
-  }
-  button.addEventListener('click', async function () {
-    button.disabled = true;
-    button.textContent = '音乐加载中…';
-    try {
-      if (!document.getElementById('aplayer-css')) {
-        var css = document.createElement('link');
-        css.id = 'aplayer-css';
-        css.rel = 'stylesheet';
-        css.href = 'https://blog.kuri.ink/lib/aplayer@1.10.0/aplayer.min.css';
-        document.head.appendChild(css);
-      }
-      if (!window.APlayer) await script('https://blog.kuri.ink/lib/aplayer@1.10.0/aplayer.min.js');
-      if (!customElements.get('meting-js')) await script('https://blog.kuri.ink/lib/meting/meting.min.js');
-      if (!player) {
-        player = document.createElement('meting-js');
-        player.setAttribute('type', <%- JSON.stringify(theme.aplayer.type) %>);
-        player.setAttribute('server', <%- JSON.stringify(theme.aplayer.server || theme.aplayer.platform || 'netease') %>);
-        player.setAttribute('id', <%- JSON.stringify(String(theme.aplayer.id || '')) %>);
-        player.setAttribute('fixed', <%- JSON.stringify(String(theme.aplayer.fixed !== false)) %>);
-        document.body.appendChild(player);
-      }
-      button.remove();
-    } catch (error) {
-      button.disabled = false;
-      button.textContent = '音乐加载失败，点击重试';
-    }
-  });
-})();
-</script>
+<meting-js
+  type="<%= theme.aplayer.type || 'playlist' %>"
+  server="<%= theme.aplayer.server || theme.aplayer.platform || 'netease' %>"
+  id="<%= String(theme.aplayer.id || '') %>"
+  fixed="<%= String(theme.aplayer.fixed !== false) %>"
+  autoplay="false"
+></meting-js>
+<!-- defer 保证 DOM 就绪后按顺序执行，自动获取歌单并创建播放器。 -->
+<script src="/lib/aplayer/aplayer.min.js" defer></script>
+<script src="/lib/meting/meting.min.js" defer></script>
 <% } %>
 <% if (theme.analysis && theme.analysis.platform === '51.la' && theme.analysis.id && theme.analysis.cd) { %>
 <script charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js"></script>

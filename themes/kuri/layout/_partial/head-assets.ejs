@@ -4,5 +4,8 @@
 <% } %>
 <link rel="stylesheet" href="/css/style.css" />
 <link rel="stylesheet" href="/css/mdui.css" />
+<% if (theme.aplayer && theme.aplayer.enable) { %>
+<link rel="stylesheet" href="/lib/aplayer/aplayer.min.css" />
+<% } %>
 <link rel="stylesheet" href="<%= theme.iconfont %>" />
 <script src="/js/mdui.min.js" defer></script>

@@ -140,7 +140,7 @@ sidebar:
       - https://tbtol.cn/
       - 图吧导航工具箱
     HiBit Uninstaller:
-      - https://hibit-uninstaller.com/zh/
+      - https://www.hibitsoft.ir/Uninstaller.html
       - 软件卸载工具
     阿里云盘:
       - https://www.alipan.com/
@@ -516,13 +516,13 @@ love:
   # 恋爱清单 /love/list/
   # done: true 显示绿色对勾；photo 填写图片地址则点击可展开大图
   wishlist:
-    - title: 一起看一次海
-      date: 2026-11-01
-      done: true
+    - title:
+      date:
+      done:
       photo: ""
-    - title: 一起养一只猫
-      date: 2027-01-01
-      done: false
+    - title:
+      date:
+      done:
       photo: ""
 
 # Footer / 页脚信息
@@ -536,7 +536,7 @@ analysis:
   id:
   cd:
 aplayer:
-  enable: true # 是否开启音乐播放器（点击「加载音乐」后才请求外部资源）
+  enable: true # 是否开启音乐播放器（进入页面自动加载歌单和播放器）
   platform: netease # 音乐平台
   type: playlist # 歌单类型
   id: 164238075 # 歌单ID

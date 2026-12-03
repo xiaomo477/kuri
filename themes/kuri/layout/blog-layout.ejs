@@ -9,12 +9,13 @@
   <meta name="keywords" content="<%= page.tags && page.tags.length ? page.tags.toArray().map(function(t){return t.name}).join(',') : config.keywords %>" />
   <meta name="description" content="<%= page.description || config.description %>" /> 
   <link rel="canonical" href="<%= config.url %>" /> 
-  <% if (theme.comment && theme.comment.enable && theme.comment.platform === 'waline' && is_post() && theme.comment.server_url !== config.url) { %>
+  <% var hasComments = theme.comment && theme.comment.enable && theme.comment.platform === 'waline' && (is_post() || page.layout === 'friends'); %>
+  <% if (hasComments && theme.comment.server_url !== config.url) { %>
   <!-- 评论后端跨境，提前握手，省掉初始化时 1~5s 的 TLS 等待 -->
   <link rel="preconnect" href="<%= theme.comment.server_url %>" crossorigin />
   <link rel="dns-prefetch" href="<%= theme.comment.server_url %>" />
   <% } %>
-  <% if (theme.comment && theme.comment.enable && theme.comment.platform === 'waline' && is_post()) { %>
+  <% if (hasComments) { %>
   <%- include('_partial/comment-assets.ejs') %>
   <% } %>
   <%- include('_partial/head-assets.ejs') %>

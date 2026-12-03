@@ -33,13 +33,34 @@ test('首页保留每日背景，主站脚本本地加载，不加载空统计',
   assert.match(html, /as="image" href="https:\/\/api\.ee123\.net\/img\/bingimg\/dayimg\.jpg"/);
   assert.doesNotMatch(html, /home-bg\.webp|fonts\.googleapis\.com|LA_COLLECT|<script[^>]+src="\/\/cdn\.kuri/);
   assert.doesNotMatch(html, /<script[^>]+src="https?:\/\/blog\.kuri/);
-  assert.match(html, /id="load-music"/);
+  assert.doesNotMatch(html, /id="load-music"/);
+  assert.match(html, /<meting-js[\s\S]*?server="netease"[\s\S]*?id="164238075"/);
+  assert.match(html, /<link rel="stylesheet" href="\/lib\/aplayer\/aplayer\.min\.css"/);
+  assert.match(html, /<script src="\/lib\/aplayer\/aplayer\.min\.js" defer><\/script>\s*<script src="\/lib\/meting\/meting\.min\.js" defer>/);
+  for (const asset of ['aplayer/aplayer.min.css', 'aplayer/aplayer.min.js', 'meting/meting.min.js']) {
+    assert.ok(fs.statSync(path.join(root, 'public/lib', asset)).size > 0);
+  }
   assert.doesNotMatch(read('public/css/style.css'), /fonts\.googleapis/);
   assert.doesNotMatch(html, /data-prefetch="true"/);
   assert.ok(fs.statSync(path.join(root, 'public/js/mdui.min.js')).size > 0);
   // 检查所有普通内联脚本语法；播放器代码也在这里验证。
   for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
     if (!/type="module"/.test(match[1])) new vm.Script(match[2]);
+  }
+});
+
+test('每个包含评论的博客页面都在 head 引入样式和请求守护，覆盖友链页', () => {
+  function check(file) {
+    const html = fs.readFileSync(file, 'utf8');
+    if (!/id="waline"/.test(html)) return;
+    const head = html.split('</head>')[0];
+    assert.match(head, /rel="stylesheet" href="\/waline\/waline\.css"/, file);
+    assert.match(head, /src="\/js\/comment-guard\.js"/, file);
+    assert.match(head, /rel="modulepreload" href="\/waline\/waline\.js"/, file);
+  }
+  check(path.join(root, 'public/friends/index.html'));
+  for (const entry of fs.readdirSync(path.join(root, 'public'), { recursive: true })) {
+    if (entry.endsWith('.html')) check(path.join(root, 'public', entry));
   }
 });
 
