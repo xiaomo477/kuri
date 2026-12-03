@@ -380,12 +380,12 @@ hr {
 }
 
 .blog-sidebar .mdui-collapse-item-body .mdui-list-item {
-	padding-left: 52px !important;
+	padding: 10px 12px 10px 28px !important;
 	font-size: 0.92em;
 	border-radius: 8px;
 	margin: 2px 8px;
 	color: rgba(245, 245, 245, 0.85) !important;
-	transition: background 0.3s ease, color 0.3s ease, padding-left 0.3s ease, transform 0.3s ease;
+	transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 	position: relative;
 	overflow: hidden;
 }
@@ -393,7 +393,7 @@ hr {
 .blog-sidebar .mdui-collapse-item-body .mdui-list-item::before {
 	content: "";
 	position: absolute;
-	left: 38px;
+	left: 14px;
 	top: 50%;
 	width: 6px;
 	height: 1px;
@@ -406,7 +406,6 @@ hr {
 .blog-sidebar .mdui-collapse-item-body .mdui-list-item:hover {
 	background: rgba(255, 255, 255, 0.1);
 	color: #66CCFF !important;
-	padding-left: 60px !important;
 	transform: translateX(2px);
 }
 
@@ -435,46 +434,40 @@ hr {
 .blog-sidebar .mdui-collapse-item-body .mdui-list-item:nth-child(9) { animation-delay: 0.36s; }
 .blog-sidebar .mdui-collapse-item-body .mdui-list-item:nth-child(n+10) { animation-delay: 0.40s; }
 
-/* ===== 侧边栏链接图标 ===== */
+/* ===== 侧边栏链接图标：两种侧栏共用尺寸和间距 ===== */
 .blog-sidebar .mdui-collapse-item-body .mdui-list-item,
 .sidebar .mdui-collapse-item-body .mdui-list-item {
 	display: flex;
 	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	text-align: left;
 }
 
 .sidebar-link-icon {
-	flex: 0 0 auto;
-	width: 18px;
-	height: 18px;
-	margin-right: 10px;
-	border-radius: 4px;
+	display: block;
+	flex: 0 0 24px;
+	box-sizing: border-box;
+	width: 24px;
+	height: 24px;
+	padding: 3px;
+	border-radius: 6px;
 	object-fit: contain;
-	background: rgba(255, 255, 255, 0.08);
-	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+	transition: box-shadow 0.2s ease;
 }
 
 .mdui-list-item:hover .sidebar-link-icon {
-	transform: scale(1.12);
-	box-shadow: 0 0 8px rgba(102, 204, 255, 0.35);
-}
-
-.sidebar-link-icon-text {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 11px;
-	font-weight: 600;
-	line-height: 1;
-	color: rgba(245, 245, 245, 0.9);
-	background: rgba(255, 255, 255, 0.16);
-	border-radius: 50%;
+	box-shadow: 0 0 0 2px rgba(102, 204, 255, 0.3);
 }
 
 .sidebar-link-label {
+	flex: 1 1 0;
 	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	line-height: 1.5;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 
 @keyframes sidebarItemIn {
@@ -546,15 +539,14 @@ hr {
 	color: rgba(245, 245, 245, 0.85) !important;
 	border-radius: 8px;
 	margin: 2px 8px;
-	padding-left: 52px !important;
+	padding: 10px 12px 10px 28px !important;
 	font-size: 0.92em;
-	transition: background 0.3s ease, color 0.3s ease, padding-left 0.3s ease, transform 0.3s ease;
+	transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
 .mdui-drawer .mdui-collapse-item-body .mdui-list-item:hover {
 	background: rgba(255, 255, 255, 0.1);
 	color: #66CCFF !important;
-	padding-left: 60px !important;
 	transform: translateX(2px);
 }
 

@@ -29,13 +29,3 @@ hexo.extend.helper.register('sidebar_icon', function (url) {
 
   return this.url_for ? this.url_for(found) : found;
 });
-
-/**
- * sidebar_icon_initial(name) → 没有图标时显示的首字
- */
-hexo.extend.helper.register('sidebar_icon_initial', function (name) {
-  const text = String(name || '').trim();
-  if (!text) return '?';
-  // 用码点切分，避免 emoji / 生僻字被截断
-  return Array.from(text)[0].toUpperCase();
-});
