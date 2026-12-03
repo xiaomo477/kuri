@@ -39,11 +39,11 @@
         <i class="mdui-collapse-item-arrow mdui-icon material-icons">keyboard_arrow_down</i> 
        </div>
        <div class="mdui-collapse-item-body mdui-list">
-        <% for (d in theme.sidebar[c]) { %><% var navUrl = theme.sidebar[c][d][0]; %>
+        <% for (d in theme.sidebar[c]) { %><% var navUrl = theme.sidebar[c][d][0]; %><% var iconSrc = sidebar_icon(navUrl); %>
           <a href="<%= navUrl %>"<% if (is_external(navUrl)) { %> target="_blank" rel="noopener noreferrer"<% } %> mdui-tooltip="{content: '<%= theme.sidebar[c][d][1] %>'}" class="
                         mdui-list-item
                         mdui-ripple
-                        "><%= d %></a>
+                        "><% if (iconSrc) { %><img class="sidebar-link-icon" src="<%= iconSrc %>" alt="" width="18" height="18" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><% } else { %><span class="sidebar-link-icon sidebar-link-icon-text" aria-hidden="true"><%= sidebar_icon_initial(d) %></span><% } %><span class="sidebar-link-label"><%= d %></span></a>
         <% } %>
        </div>
       </div> 
