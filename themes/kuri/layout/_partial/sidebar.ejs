@@ -20,11 +20,11 @@
     <div class="mdui-list-item-content"><%= c %></div>
     <i class="mdui-collapse-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
    </div>
-   <% for (d in theme.sidebar[c]) { %><% var navUrl = theme.sidebar[c][d][0]; %>
    <div class="mdui-collapse-item-body mdui-list">
+   <% for (d in theme.sidebar[c]) { %><% var navUrl = theme.sidebar[c][d][0]; %>
     <a href="<%= navUrl %>"<% if (is_external(navUrl)) { %> target="_blank" rel="noopener noreferrer"<% } %> mdui-tooltip="{content: '<%= theme.sidebar[c][d][1] %>'}" class="mdui-list-item mdui-ripple"><%= d %></a>
-   </div>
    <% } %>
+   </div>
   </div>
   <% } %>
  </div>

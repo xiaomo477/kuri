@@ -24,29 +24,65 @@ sidebar:
     友链:
       - /friends
       - 友情链接
+    小破站:
+      - https://xiaomoo.top
+      - 我的博客主页
 
   AI工具:
+    OpenAI:
+      - https://openai.com/zh-Hans-CN/
+      - 访问OpenAI
+    ChatGPT:
+      - https://chatgpt.com
+      - ChatGPT官网
+    Codex:
+      - https://chatgpt.com/codex
+      - ChatGPT中的Codex
+    Claude:
+      - https://claude.ai
+      - Anthropic的Claude
+    Pi Agent Desktop:
+      - https://pi-desktop.app
+      - 桌面端AI编程助手
+    Hermes:
+      - https://hermes-agent.nousresearch.com/
+      - Nous Research AI助手
+    Google Antigravity:
+      - https://antigravity.google
+      - Google AI编程工具
+    Work Buddy:
+      - https://www.workbuddy.cn/
+      - 访问Work Buddy
+    TRAE:
+      - https://www.trae.ai
+      - TRAE 真实AI工程师
+    DeepSeekHarness:
+      - https://www.deepseek.com/harness/
+      - 前往DeepSeekHarness
     豆包:
       - https://www.doubao.com
       - 访问豆包AI
     DeepSeek:
       - https://www.deepseek.com
       - 前往DeepSeek
-    DeepSeekHarness:
-      - https://www.deepseek.com/harness/
-      - 前往DeepSeekHarness
     千问:
       - https://www.qianwen.com/
       - 访问千问
     Kimi:
       - https://www.kimi.com/
       - 访问Kimi
-    openai:
-      - https://openai.com/zh-Hans-CN/
-      - 访问OpenAI
-    Work Buddy:
-      - https://www.workbuddy.cn/
-      - 访问Work Buddy
+    智谱清言:
+      - https://chatglm.cn
+      - 智谱GLM助手
+    即梦AI:
+      - https://jimeng.jianying.com
+      - 一站式AI创作平台
+    ZCode:
+      - https://zcode.z.ai/cn
+      - GLM 官方编程Harness
+    Xiaomi MiMo Studio:
+      - https://aistudio.xiaomimimo.com/#/c
+      - 小米MiMo模型体验台
     扣子:
       - https://www.coze.cn/
       - 访问扣子
@@ -54,10 +90,74 @@ sidebar:
       - https://ollama.com
       - 本地大模型Ollama
 
+  AI模型平台:
+    阿里云百炼:
+      - https://bailian.console.aliyun.com
+      - 大模型服务平台百炼控制台
+    智谱BigModel:
+      - https://bigmodel.cn
+      - 智谱大模型开放平台
+    硅基流动:
+      - https://cloud.siliconflow.cn
+      - SiliconFlow 模型服务
+    Kimi开放平台:
+      - https://platform.moonshot.cn
+      - Kimi API 开放平台
+    讯飞星火:
+      - https://xinghuo.xfyun.cn
+      - 讯飞星火大模型API
+    百度千帆:
+      - https://qianfan.cloud.baidu.com
+      - 百度智能云千帆
+    火山方舟:
+      - https://www.volcengine.com/product/ark
+      - 火山引擎大模型服务
+    ModelScope:
+      - https://modelscope.cn/spotlight
+      - 魔搭开源模型社区
+    DeepSeek开放平台:
+      - https://platform.deepseek.com
+      - DeepSeek API 开放平台
+    Xiaomi MiMo Home:
+      - https://mimo.mi.com/docs/zh-CN/quick-start/summary/welcome
+      - 小米MiMo大模型文档
+    4Router:
+      - https://4router.ai
+      - 4Router 聚合API网关
+    Muze AI:
+      - https://api.muzeai.top/dashboard/overview
+      - Muze AI 控制台
+
+  云服务:
+    阿里云:
+      - https://www.aliyun.com
+      - 阿里云计算官网
+    华为云:
+      - https://www.huaweicloud.com
+      - 华为云官网
+    Cloudflare:
+      - https://www.cloudflare.com
+      - CDN与安全防护服务
+    宝塔面板:
+      - https://www.bt.cn
+      - 宝塔Linux面板
+    雨云:
+      - https://www.rainyun.com
+      - 新一代云服务提供商
+
   工具:
     GitHub:
       - https://github.com
       - Github代码仓库
+    Gitee:
+      - https://gitee.com
+      - 码云开源社区
+    AtomGit:
+      - https://atomgit.com
+      - 全球开源协作平台
+    菜鸟教程:
+      - https://www.runoob.com
+      - 编程入门教程
     中科大测速:
       - https://test.ustc.edu.cn/
       - 中科大网络测速
@@ -67,29 +167,47 @@ sidebar:
     PyCharm:
       - https://www.jetbrains.com/pycharm/
       - PyCharm编辑器
+    IntelliJ IDEA:
+      - https://www.jetbrains.com/idea/
+      - Java开发IDE
+    FinalShell:
+      - https://www.hostbuf.com/
+      - SSH客户端与服务器管理
     Git安装:
       - https://git-scm.com/install/windows
       - Windows Git下载
     Node安装:
       - https://nodejs.org/zh-cn/download
       - Node.js下载
+    Google Chrome:
+      - https://www.google.cn/chrome/
+      - 谷歌浏览器
 
   资源分享:
     博客园:
       - https://www.cnblogs.com
       - 博客园社区
     CSDN:
-      - https://www.csdn.net
-      - CSDN技术社区
+      - https://blog.csdn.net
+      - CSDN技术博客社区
+    知乎:
+      - https://www.zhihu.com
+      - 有问题就会有答案
+    小黑盒:
+      - https://www.xiaoheihe.cn
+      - 玩家社区小黑盒
+    Hacker News:
+      - https://zeli.app/zh
+      - Hacker News 中文摘要
     清华镜像源:
       - https://mirrors.tuna.tsinghua.edu.cn/
       - 清华大学镜像站
     MSDN:
       - https://msdn.itellyou.cn/
       - MSDN系统镜像
-    30aitool:
+    30Tool:
       - https://www.30aitool.com
-      - 一站式免费在线工具合集
+      - AI工具导航与AI日报
     Iconfont:
       - https://www.iconfont.cn/
       - 阿里矢量图标素材库
@@ -99,12 +217,38 @@ sidebar:
     嘉立创:
       - https://www.jlc.com/
       - 嘉立创一站式制造业务官网
+    嘉立创EDA:
+      - https://pro.lceda.cn
+      - 嘉立创EDA专业版
+
+  学习社区:
+    华为云大赛:
+      - https://developer.huaweicloud.com/competition
+      - 华为云开发者大赛平台
+    网易有道:
+      - https://www.youdao.com
+      - 有道词典与在线翻译
+    智慧树:
+      - https://www.zhihuishu.com
+      - 在线课程学习平台
+    多邻国:
+      - https://www.duolingo.com
+      - 免费外语学习平台
+    我的世界:
+      - https://www.mcbbs.net
+      - 我的世界中文论坛
+    Vercel:
+      - https://vercel.com
+      - 前端项目部署平台
+    roadmap.sh:
+      - https://roadmap.sh
+      - 开发者学习路线图
 
   影视音乐:
     抖音:
       - https://www.douyin.com
       - 抖音官网
-    B站:
+    哔哩哔哩:
       - https://www.bilibili.com
       - Bilibili哔哩哔哩
     Mineradio:
@@ -129,6 +273,23 @@ sidebar:
       - https://www.dmghg1.com/
       - 动漫观看
 
+  生活工具:
+    机械革命:
+      - https://www.mechrevo.com
+      - 机械革命笔记本官网
+    KOOK:
+      - https://www.kookapp.cn
+      - 游戏语音开黑工具
+    闲鱼:
+      - https://www.goofish.com
+      - 二手闲置交易平台
+    Xmind:
+      - https://xmind.cn
+      - AI思维导图工具
+    Canva可画:
+      - https://www.canva.cn
+      - 在线平面设计平台
+
   Win好用软件:
     微信:
       - https://weixin.qq.com/
@@ -136,6 +297,15 @@ sidebar:
     QQ:
       - https://im.qq.com/
       - QQ官网
+    Snipaste:
+      - https://zh.snipaste.com/
+      - 截图贴图工具
+    Everything:
+      - https://www.voidtools.com/zh-cn/
+      - 本地文件秒速搜索
+    PotPlayer:
+      - https://potplayer.daum.net/
+      - 全能视频播放器
     图吧工具箱:
       - https://tbtol.cn/
       - 图吧导航工具箱
@@ -145,6 +315,15 @@ sidebar:
     阿里云盘:
       - https://www.alipan.com/
       - 阿里云盘网盘
+    夸克:
+      - https://quark.cn/
+      - 夸克浏览器与网盘
+    迅雷:
+      - https://www.xunlei.com/
+      - 迅雷下载工具
+    百度网盘:
+      - https://pan.baidu.com/
+      - 百度网盘官网
     UU远程:
       - https://uuyc.163.com/
       - 远程控制软件
@@ -157,6 +336,9 @@ sidebar:
     傲梅分区助手:
       - https://www.disktool.cn
       - 磁盘分区工具
+    CC Switch:
+      - https://ccswitch.io
+      - Claude Code 提供商切换
 
 sidebar_color:
   首页:
@@ -171,9 +353,21 @@ sidebar_color:
   AI工具:
     - smart_toy
     - mdui-text-color-green
+  AI模型平台:
+    - api
+    - mdui-text-color-teal
+  云服务:
+    - cloud
+    - mdui-text-color-light-blue
+  学习社区:
+    - school
+    - mdui-text-color-indigo
   影视音乐:
     - music_note
     - mdui-text-color-purple
+  生活工具:
+    - explore
+    - mdui-text-color-amber
   Win好用软件:
     - desktop_windows
     - mdui-text-color-pink
