@@ -530,6 +530,7 @@ body.lovepage.lp-home { padding-top: 0; }
 .lp-shot video {
 	display: block;
 	width: 100%;
+	height: auto;
 	aspect-ratio: 4 / 5;
 	object-fit: cover;
 	margin-bottom: 1rem;

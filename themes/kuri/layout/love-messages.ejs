@@ -26,9 +26,11 @@ layout: false
   <meta name="robots" content="noindex" />
   <link rel="stylesheet" href="/css/love-src.css" />
 <% if (useWaline) { %>
+<% if (comment.server_url !== config.url) { %>
   <link rel="preconnect" href="<%= comment.server_url %>" crossorigin />
   <link rel="dns-prefetch" href="<%= comment.server_url %>" />
-  <link rel="stylesheet" href="/waline/waline.css" />
+<% } %>
+  <%- include('_partial/comment-assets.ejs') %>
 <% } %>
   <style>
    /* Waline 落在白卡里，压掉它自带的外边距与背景 */
@@ -57,10 +59,9 @@ layout: false
 
 <% if (useWaline) { %>
    <div class="lp-panel lp-waline">
-    <div id="waline"></div>
+    <div id="waline" data-server-url="<%= comment.server_url %>"></div>
    </div>
 
-   <script src="/js/comment-guard.js"></script>
    <script type="module">
     import { init } from '/waline/waline.js';
     init({
@@ -69,9 +70,11 @@ layout: false
      lang: '<%= comment.lang || "zh-CN" %>',
      dark: 'false',
      pageview: false,
+     pageSize: 10,
+     commentSorting: 'latest',
      avatarCDN: 'https://cn.cravatar.com/avatar/',
-     defaultAvatar: '<%= comment.default_avatar || "mp" %>'<% if (comment.emoji && comment.emoji.length) { %>,
-     emoji: <%- JSON.stringify(comment.emoji) %><% } %>
+     defaultAvatar: '<%= comment.default_avatar || "mp" %>',
+     emoji: <%- JSON.stringify(comment.emoji || []) %>
     });
    </script>
 <% } else { %>

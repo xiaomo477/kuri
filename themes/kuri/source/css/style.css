@@ -1,7 +1,9 @@
 /* Copyright (C) 2022-2026 fly6022. */
 
-@import "https://fonts.googleapis.com/css?family=Noto+Sans+SC:300,500,800";
-@import "https://fonts.googleapis.com/css?family=Inter";
+/* 使用系统字体，避免 Google Fonts 网络请求阻塞首屏。 */
+:root {
+	--site-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
 
 * {
 	-webkit-user-select: none;
@@ -15,7 +17,7 @@ body {
 	line-height: 1;
 	transition: 1.5s;
 	font-size: 1em;
-	font-family: 'Inter', 'Noto Sans SC';
+	font-family: var(--site-font);
 }
 
 a, a:hover {
@@ -40,6 +42,7 @@ a, a:hover {
 	left: 0;
 	width:100%;
 	height:100%;
+	background-color: #243947;
 	background-repeat: no-repeat;
 	-webkit-background-size: cover;
 	-o-background-size: cover;
@@ -174,7 +177,7 @@ a, a:hover {
 	font-weight: 800;
 	margin: 20px auto;
 	color: #F5F5F5;
-	font-family: 'Inter';
+	font-family: var(--site-font);
 }
 
 .motto {
@@ -551,7 +554,7 @@ hr {
 	font-size: 1.25em;
 	font-weight: 800;
 	color: #F5F5F5;
-	font-family: 'Inter', 'Noto Sans SC';
+	font-family: var(--site-font);
 	margin-bottom: 6px;
 	line-height: 1.4;
 }

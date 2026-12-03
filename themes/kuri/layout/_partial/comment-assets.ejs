@@ -1,0 +1,6 @@
+<% var wc = theme.comment || {}; %>
+<% if (wc.enable && wc.platform === 'waline' && wc.server_url) { %>
+<link rel="modulepreload" href="/waline/waline.js" />
+<script id="comment-loader" src="/js/comment-guard.js" data-server-url="<%= wc.server_url %>" data-lang="<%= wc.lang || 'zh-CN' %>" data-prefetch="true"></script>
+<link rel="stylesheet" href="/waline/waline.css" />
+<% } %>

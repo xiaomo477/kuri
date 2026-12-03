@@ -7,7 +7,7 @@ motto: 愛をもって長き年月に立ち向かい、継続をもって心の�
 logo: /images/dog.jpg # 头像图片地址
 github: https://github.com/xiaomo477 # Github主页链接
 background: # 背景图片，支持多张随机切换
-  - https://api.ee123.net/img/bingimg/dayimg.jpg
+  - https://api.ee123.net/img/bingimg/dayimg.jpg # 保留原来的每日自动更新背景
 iconfont: /css/iconfont.css # 图标样式文件路径
 
 # SEO / 搜索引擎优化
@@ -536,7 +536,7 @@ analysis:
   id:
   cd:
 aplayer:
-  enable: true # 是否开启音乐播放器
+  enable: true # 是否开启音乐播放器（点击「加载音乐」后才请求外部资源）
   platform: netease # 音乐平台
   type: playlist # 歌单类型
   id: 164238075 # 歌单ID
@@ -547,7 +547,7 @@ aplayer:
 comment:
   enable: true # 是否开启评论
   platform: waline # 评论平台
-  server_url: https://waline.xiaomoo.top # Waline 后端地址（必填，改成你自己的）
+  server_url: https://xiaomoo.top # 通过 Pages Functions 同源转发，实际后端不变
   lang: zh-CN # 评论界面语言
   dark: auto # 深色模式：auto 跟随系统
   pageview: false # 是否显示文章阅读量
@@ -555,8 +555,7 @@ comment:
     mp # 未注册 Cravatar 的访客使用的默认头像
     #   可选内置样式：mp(灰色人形) / identicon(几何图案) / monsterid / wavatar / retro / robohash / blank(空白)
     #   也可填完整图片 URL，例如：https://xiaomoo.top/images/zzh.jpg
-  emoji: # 自定义表情包（可选）
-    - https://unpkg.com/@waline/emojis@1.2.0/weibo
+  emoji: [] # 暂停加载外部表情包；恢复原地址即可重新启用
 
 friends:
   - name: UpXuu's blog

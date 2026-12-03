@@ -3,7 +3,14 @@ layout: false
 ---
 <%
   var love = theme.love || {};
-  var site = love.site || {};
+  var imageSizes = (site.data && site.data.image_sizes) || {};
+  var loveSite = love.site || {};
+
+  function previewOf(src) {
+    var key = String(src || '');
+    try { key = decodeURI(key); } catch (e) {}
+    return imageSizes[key] || { src: src };
+  }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -136,7 +143,7 @@ layout: false
 
   <header class="lp-header">
    <div class="lp-header-in">
-    <div class="lp-logo"><a href="/success/"><%= site.name || '小哞和小罐' %></a></div>
+    <div class="lp-logo"><a href="/success/"><%= loveSite.name || '小哞和小罐' %></a></div>
     <div class="lp-word">在一起的第 <span data-love-days data-since="<%= sinceText %>"><b data-love-days-num>1</b></span> 天</div>
    </div>
   </header>
@@ -177,11 +184,12 @@ layout: false
       <div class="lp-shot<%= isVideo ? ' is-video' : '' %>" data-index="<%= it.idx %>" data-type="<%= isVideo ? 'video' : 'image' %>" role="button" tabindex="0" aria-label="<%= isVideo ? '播放' : '查看' %> <%= it.caption || (isVideo ? '视频' : '照片') %>">
 <% if (isVideo) { %>
        <span class="lp-shot-media">
-        <video src="<%= it.src %>#t=0.1" preload="metadata" muted playsinline webkit-playsinline></video>
+        <video src="<%= it.src %>" preload="none" muted playsinline webkit-playsinline></video>
         <span class="lp-shot-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.14v13.72L19 12z"/></svg></span>
        </span>
 <% } else { %>
-       <img src="<%= it.src %>" alt="<%= it.caption || '' %>" loading="lazy" />
+       <% var preview = previewOf(it.src); %>
+       <img src="<%= preview.src %>" alt="<%= it.caption || '' %>" width="640" height="800" loading="lazy" decoding="async" />
 <% } %>
 <% if (it.caption) { %>
        <span><%= it.caption %></span>
@@ -215,7 +223,7 @@ layout: false
 <% } %>
 
    <footer class="lp-foot">
-    <p><b><%= site.name || '小哞和小罐' %></b> · <%= photos.length ? photos.length - videoCount + ' 张照片' + (videoCount ? ' · ' + videoCount + ' 个视频' : '') : '未完待续' %></p>
+    <p><b><%= loveSite.name || '小哞和小罐' %></b> · <%= photos.length ? photos.length - videoCount + ' 张照片' + (videoCount ? ' · ' + videoCount + ' 个视频' : '') : '未完待续' %></p>
    </footer>
   </main>
 

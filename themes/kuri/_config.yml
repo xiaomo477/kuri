@@ -6,8 +6,7 @@ nickname:  # 昵称
 motto:  # 一句话简介
 logo:  # 头像
 github:  # Github 个人主页地址
-background: # 背景图片
-  - https://api.ee123.net/img/bingimg/dayimg.jpg
+background: [] # 默认留空，避免 Hexo 合并数组时把第三方背景拼回站点配置
 iconfont: /css/iconfont.css
 
 # SEO / 搜索引擎优化
