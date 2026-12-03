@@ -49,6 +49,18 @@ test('首页保留每日背景，主站脚本本地加载，不加载空统计',
   }
 });
 
+test('侧栏页面引用与 CSS 内容匹配的版本，避免部署后继续复用旧样式', () => {
+  const { createHash } = require('node:crypto');
+  const version = createHash('sha256')
+    .update(fs.readFileSync(path.join(root, 'public/css/style.css')))
+    .digest('hex').slice(0, 12);
+  for (const file of ['public/index.html', 'public/archives/index.html', 'public/friends/index.html']) {
+    const html = read(file);
+    assert.ok(html.includes('href="/css/style.css?v=' + version + '"'), file);
+    assert.doesNotMatch(html, /href="\/css\/style\.css"/, file);
+  }
+});
+
 test('每个包含评论的博客页面都在 head 引入样式和请求守护，覆盖友链页', () => {
   function check(file) {
     const html = fs.readFileSync(file, 'utf8');

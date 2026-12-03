@@ -12,6 +12,17 @@
  */
 'use strict';
 
+const { createHash } = require('node:crypto');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+
+// 样式内容变化时更新 URL，避免 HTML 已更新但浏览器仍复用旧 CSS。
+hexo.extend.helper.register('theme_stylesheet_url', function () {
+  const css = readFileSync(path.join(hexo.theme_dir, 'source/css/style.css'));
+  const version = createHash('sha256').update(css).digest('hex').slice(0, 12);
+  return this.url_for('/css/style.css') + '?v=' + version;
+});
+
 hexo.extend.helper.register('is_external', function (url) {
   if (!url) return false;
 

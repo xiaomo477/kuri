@@ -420,7 +420,7 @@ hr {
 .sidebar .mdui-collapse-item-body .mdui-list-item {
 	display: flex;
 	align-items: center;
-	gap: 12px;
+	gap: 0;
 	min-height: 32px;
 	box-sizing: border-box;
 	text-align: left;
@@ -437,6 +437,7 @@ hr {
 	flex: 0 0 16px;
 	width: 16px;
 	height: 16px;
+	margin-right: 12px;
 	object-fit: contain;
 }
 

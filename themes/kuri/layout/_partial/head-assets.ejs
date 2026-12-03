@@ -2,7 +2,7 @@
 <% if (backgrounds[0]) { %>
 <link rel="preload" as="image" href="<%= backgrounds[0] %>" fetchpriority="high" />
 <% } %>
-<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="<%= theme_stylesheet_url() %>" />
 <link rel="stylesheet" href="/css/mdui.css" />
 <% if (theme.aplayer && theme.aplayer.enable) { %>
 <link rel="stylesheet" href="/lib/aplayer/aplayer.min.css" />
