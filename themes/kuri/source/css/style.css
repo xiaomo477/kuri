@@ -380,38 +380,19 @@ hr {
 }
 
 .blog-sidebar .mdui-collapse-item-body .mdui-list-item {
-	padding: 10px 12px 10px 28px !important;
-	font-size: 0.92em;
-	border-radius: 8px;
-	margin: 2px 8px;
-	color: rgba(245, 245, 245, 0.85) !important;
-	transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+	padding: 5px 8px !important;
+	font-size: 14px;
+	border-radius: 4px;
+	margin: 0 4px;
+	color: rgba(245, 245, 245, 0.95) !important;
+	transition: background 0.2s ease, color 0.2s ease;
 	position: relative;
 	overflow: hidden;
 }
 
-.blog-sidebar .mdui-collapse-item-body .mdui-list-item::before {
-	content: "";
-	position: absolute;
-	left: 14px;
-	top: 50%;
-	width: 6px;
-	height: 1px;
-	background: rgba(245, 245, 245, 0.35);
-	transform: scaleX(0);
-	transform-origin: left center;
-	transition: transform 0.35s ease;
-}
-
 .blog-sidebar .mdui-collapse-item-body .mdui-list-item:hover {
-	background: rgba(255, 255, 255, 0.1);
+	background: rgba(255, 255, 255, 0.08);
 	color: #66CCFF !important;
-	transform: translateX(2px);
-}
-
-.blog-sidebar .mdui-collapse-item-body .mdui-list-item:hover::before {
-	transform: scaleX(1);
-	background: currentColor;
 }
 
 /* MDUI 自带折叠动画过渡时长微调（更顺滑） */
@@ -439,35 +420,33 @@ hr {
 .sidebar .mdui-collapse-item-body .mdui-list-item {
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	min-height: 44px;
+	gap: 8px;
+	min-height: 32px;
+	box-sizing: border-box;
 	text-align: left;
+}
+
+/* MDUI 的 48px 隐形伪元素会撑高紧凑列表。 */
+.blog-sidebar .mdui-collapse-item-body .mdui-list-item::after,
+.sidebar .mdui-collapse-item-body .mdui-list-item::after {
+	content: none;
 }
 
 .sidebar-link-icon {
 	display: block;
-	flex: 0 0 24px;
-	box-sizing: border-box;
-	width: 24px;
-	height: 24px;
-	padding: 3px;
-	border-radius: 6px;
+	flex: 0 0 16px;
+	width: 16px;
+	height: 16px;
 	object-fit: contain;
-	background: rgba(255, 255, 255, 0.92);
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-	transition: box-shadow 0.2s ease;
-}
-
-.mdui-list-item:hover .sidebar-link-icon {
-	box-shadow: 0 0 0 2px rgba(102, 204, 255, 0.3);
 }
 
 .sidebar-link-label {
 	flex: 1 1 0;
 	min-width: 0;
-	line-height: 1.5;
-	white-space: normal;
-	overflow-wrap: anywhere;
+	line-height: 22px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 @keyframes sidebarItemIn {
@@ -536,18 +515,17 @@ hr {
 }
 
 .mdui-drawer .mdui-collapse-item-body .mdui-list-item {
-	color: rgba(245, 245, 245, 0.85) !important;
-	border-radius: 8px;
-	margin: 2px 8px;
-	padding: 10px 12px 10px 28px !important;
-	font-size: 0.92em;
-	transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+	color: rgba(245, 245, 245, 0.95) !important;
+	border-radius: 4px;
+	margin: 0 4px;
+	padding: 5px 8px !important;
+	font-size: 14px;
+	transition: background 0.2s ease, color 0.2s ease;
 }
 
 .mdui-drawer .mdui-collapse-item-body .mdui-list-item:hover {
-	background: rgba(255, 255, 255, 0.1);
+	background: rgba(255, 255, 255, 0.08);
 	color: #66CCFF !important;
-	transform: translateX(2px);
 }
 
 .mdui-drawer .mdui-collapse-item-body {

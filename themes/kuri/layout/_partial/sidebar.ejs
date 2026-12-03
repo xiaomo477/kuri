@@ -22,7 +22,7 @@
    </div>
    <div class="mdui-collapse-item-body mdui-list">
    <% for (d in theme.sidebar[c]) { %><% var navUrl = theme.sidebar[c][d][0]; %><% var iconSrc = sidebar_icon(navUrl); %>
-    <a href="<%= navUrl %>"<% if (is_external(navUrl)) { %> target="_blank" rel="noopener noreferrer"<% } %> mdui-tooltip="{content: '<%= theme.sidebar[c][d][1] %>'}" class="mdui-list-item mdui-ripple"><% if (iconSrc) { %><img class="sidebar-link-icon" src="<%= iconSrc %>" alt="" width="24" height="24" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /><% } %><span class="sidebar-link-label"><%= d %></span></a>
+    <a href="<%= navUrl %>"<% if (is_external(navUrl)) { %> target="_blank" rel="noopener noreferrer"<% } %> mdui-tooltip="{content: '<%= theme.sidebar[c][d][1] %>'}" class="mdui-list-item mdui-ripple"><% if (iconSrc) { %><img class="sidebar-link-icon" src="<%= iconSrc %>" alt="" width="16" height="16" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /><% } %><span class="sidebar-link-label" title="<%= d %>"><%= d %></span></a>
    <% } %>
    </div>
   </div>
