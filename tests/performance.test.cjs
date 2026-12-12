@@ -51,13 +51,15 @@ test('首页保留每日背景，主站脚本本地加载，不加载空统计',
 
 test('侧栏页面引用与 CSS 内容匹配的版本，避免部署后继续复用旧样式', () => {
   const { createHash } = require('node:crypto');
-  const version = createHash('sha256')
-    .update(fs.readFileSync(path.join(root, 'public/css/style.css')))
-    .digest('hex').slice(0, 12);
-  for (const file of ['public/index.html', 'public/archives/index.html', 'public/friends/index.html']) {
-    const html = read(file);
-    assert.ok(html.includes('href="/css/style.css?v=' + version + '"'), file);
-    assert.doesNotMatch(html, /href="\/css\/style\.css"/, file);
+  for (const asset of ['style.css', 'site-structure.css']) {
+    const version = createHash('sha256')
+      .update(fs.readFileSync(path.join(root, 'public/css', asset)))
+      .digest('hex').slice(0, 12);
+    for (const file of ['public/index.html', 'public/archives/index.html', 'public/friends/index.html']) {
+      const html = read(file);
+      assert.ok(html.includes('href="/css/' + asset + '?v=' + version + '"'), file + ': ' + asset);
+      assert.ok(!html.includes('href="/css/' + asset + '"'), file + ': ' + asset);
+    }
   }
 });
 
@@ -169,12 +171,12 @@ test('相册使用全部缩略图，灯箱数据仍指向大图，视频不预�
   const html = read('public/album/index.html');
   const manifest = JSON.parse(read('source/_data/image_sizes.json'));
   const thumbs = [...html.matchAll(/<img src="(\/images\/album-thumbs\/[^"<>]+)"/g)];
-  assert.equal(thumbs.length, 64);
-  assert.equal(Object.keys(manifest).length, 64);
+  assert.equal(thumbs.length, 77);
+  assert.equal(Object.keys(manifest).length, 77);
   for (const match of thumbs) assert.ok(fs.existsSync(path.join(root, 'public', match[1])));
   assert.doesNotMatch(html, /preload="metadata"/);
   assert.equal((html.match(/<video src=[^>]+preload="none"/g) || []).length, 11);
   const data = JSON.parse(/id="lp-photo-data" type="application\/json">([\s\S]*?)<\/script>/.exec(html)[1]);
-  assert.equal(data.length, 75);
+  assert.equal(data.length, 88);
   assert.ok(data.every(p => p.src.startsWith('/images/love/')));
 });

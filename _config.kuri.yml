@@ -440,6 +440,48 @@ love:
   # 整段留空（album: []）则退回自动扫描 source/images/love/ 平铺显示
   # 没写进任何分组的图，会自动收进末尾「还没分组」那一栏
   album:
+    - date: "2026-12-11"
+      title: 生煎 / 草莓糖葫芦 / 眼镜蛇
+      photos:
+        - img: /images/love/生煎（12.11）.jpg
+          caption: ""
+        - img: /images/love/草莓糖葫芦（12.11）.jpg
+          caption: ""
+        - img: /images/love/眼镜蛇（12.11）.jpg
+          caption: ""
+        - img: /images/love/眼镜蛇2（12.11）.jpg
+          caption: ""
+
+    - date: "2026-12-07"
+      title: 雪地里的名字
+      photos:
+        - img: /images/love/雪地里的名字（12.7）.jpg
+          caption: ""
+
+    - date: "2026-12-04"
+      title: 小猪小牛
+      photos:
+        - img: /images/love/小猪小牛（12.4）.jpg
+          caption: ""
+        - img: /images/love/小猪小牛牵手（12.4）.jpg
+          caption: ""
+
+    - date: "2026-12-02"
+      title: 拍我 / 吐舌头
+      photos:
+        - img: /images/love/拍我（12.2）.jpg
+          caption: ""
+        - img: /images/love/拍我2（12.2）.jpg
+          caption: ""
+        - img: /images/love/拍我3（12.2）.jpg
+          caption: ""
+        - img: /images/love/拍我吐舌头（12.2）.jpg
+          caption: ""
+        - img: /images/love/吐舌头（12.2）.jpg
+          caption: ""
+        - img: /images/love/吐舌头2（12.2）.jpg
+          caption: ""
+
     - date: "2026-11-27"
       title: 比格比萨 / 茶纳
       photos:

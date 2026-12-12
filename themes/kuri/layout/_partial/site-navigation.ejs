@@ -1,0 +1,5 @@
+<nav class="site-primary-nav" aria-label="站内主要栏目">
+ <% (site.data.site_navigation || []).forEach(function(item) { %>
+ <a href="<%= url_for(item.url) %>"<% if (site_nav_active(item.section)) { %> aria-current="page"<% } %>><%= item.title %></a>
+ <% }) %>
+</nav>

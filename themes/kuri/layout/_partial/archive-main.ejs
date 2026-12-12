@@ -1,5 +1,5 @@
 <div class="archive">
- <h1 class="archive-title"><%= page.year ? page.year + (page.month ? '/' + page.month : '') + ' 归档' : '博客归档' %></h1>
+ <h1 class="archive-title"><%= page.tag ? '标签：' + page.tag : page.category ? '分类：' + page.category : page.year ? page.year + (page.month ? '/' + page.month : '') + ' 归档' : '博客归档' %></h1>
  <% page.posts.each(function(post){ %>
  <article class="archive-item">
   <time class="archive-date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, config.date_format) %></time>
@@ -8,9 +8,9 @@
  </article>
  <% }) %>
  <% if (page.prev || page.next) { %>
- <nav class="archive-pagination">
-  <% if (page.prev) { %><a href="<%= url_for(page.prev.path) %>">← 上一页</a><% } %>
-  <% if (page.next) { %><a href="<%= url_for(page.next.path) %>">下一页 →</a><% } %>
+ <nav class="archive-pagination" aria-label="文章列表分页">
+  <% if (page.prev) { %><a href="<%= url_for(page.prev_link) %>" rel="prev">← 上一页</a><% } %>
+  <% if (page.next) { %><a href="<%= url_for(page.next_link) %>" rel="next">下一页 →</a><% } %>
  </nav>
  <% } %>
 </div>

@@ -1,0 +1,16 @@
+# 站内主要栏目；顶部导航与首页栏目卡片共用，收藏网站仍在 _config.kuri.yml。
+- title: 首页
+  url: /
+  section: home
+- title: 博客
+  url: /archives/
+  section: blog
+  description: 技术笔记、工具实践与建站记录。
+- title: 友链
+  url: /friends/
+  section: friends
+  description: 认识朋友，发现更多有趣的个人网站。
+- title: 爱心小屋
+  url: /success/
+  section: love
+  description: 相册、点点滴滴与共同的生活记录。

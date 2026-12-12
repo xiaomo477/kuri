@@ -1,0 +1,75 @@
+/* 站点信息结构：主导航、首页入口与内容层次。侧栏图标样式仍由 style.css 管理。 */
+.site-primary-nav {
+ display: flex;
+ align-items: center;
+ gap: 4px;
+ min-width: 0;
+}
+.mdui-toolbar .site-primary-nav a {
+ display: block;
+ margin: 0;
+ padding: 8px 12px;
+ border-radius: 8px;
+ color: #f5f5f5;
+ font-size: 14px;
+ line-height: 1.5;
+ white-space: nowrap;
+}
+.mdui-toolbar .site-primary-nav a[aria-current="page"],
+.mdui-toolbar .site-primary-nav a:hover {
+ background: rgba(255, 255, 255, 0.14);
+ color: #8edaff;
+}
+.site-primary-nav a:focus-visible,
+.home-container a:focus-visible {
+ outline: 2px solid #8edaff;
+ outline-offset: 3px;
+}
+.sidebar > .sidebar-navigation { margin-bottom: 75px; }
+.container.home-container {
+ position: relative;
+ inset: auto;
+ transform: none;
+ box-sizing: border-box;
+ width: min(100% - 32px, 960px);
+ margin: 56px auto 40px;
+ color: #f5f5f5;
+ line-height: 1.65;
+}
+.home-container .card {
+ box-sizing: border-box;
+ width: 100%;
+ height: auto;
+ padding: 28px;
+ background: rgba(15, 25, 34, 0.65);
+}
+.home-avatar { border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.5); }
+.home-eyebrow { margin: 16px 0 8px; color: #b7d4e5; font-size: 13px; letter-spacing: 0.08em; }
+.home-container .nickname { margin: 8px 0; font-size: clamp(24px, 4vw, 36px); line-height: 1.4; }
+.home-container .motto { max-width: 640px; margin: 12px auto 20px; font-size: 15px; line-height: 1.8; }
+.home-container .social { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.home-container .social a { position: relative; }
+.home-section { margin-top: 24px; padding: 24px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 15px; background: rgba(15, 25, 34, 0.75); backdrop-filter: blur(5px); }
+.home-section h2 { margin: 0 0 16px; font-size: 20px; line-height: 1.5; }
+.home-entry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.home-entry { padding: 18px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; background: rgba(255, 255, 255, 0.04); }
+.home-entry:hover { background: rgba(255, 255, 255, 0.1); }
+.home-entry h3 { margin: 0 0 8px; font-size: 17px; color: #8edaff; }
+.home-entry p { margin: 0; font-size: 14px; color: #d7e1e9; }
+.home-navigation-hint { margin: 16px 0 0; color: #c0ced8; font-size: 13px; }
+.home-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.home-section-heading > a { font-size: 14px; white-space: nowrap; }
+.home-recent-item { display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.home-recent-item time { color: #c0ced8; font-size: 13px; }
+.home-recent-item h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.site-home #footer { position: relative; right: auto; bottom: auto; padding: 0 16px 80px; }
+#footer.blog-layout-footer { right: auto; box-sizing: border-box; }
+@media (max-width: 600px) {
+ .mdui-toolbar > .site-primary-nav { margin: 0 4px; flex-shrink: 0; }
+ .mdui-toolbar > .mdui-btn-icon { margin: 0 4px; min-width: 40px; width: 40px; }
+ .mdui-toolbar .site-primary-nav a { padding: 8px; font-size: 13px; }
+ .home-entry-grid { grid-template-columns: 1fr; gap: 10px; }
+ .container.home-container { margin-top: 24px; }
+ .home-container .card, .home-section { padding: 20px; }
+ .home-recent-item { grid-template-columns: 1fr; gap: 4px; }
+}
