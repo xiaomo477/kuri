@@ -51,7 +51,7 @@ test('首页保留每日背景，主站脚本本地加载，不加载空统计',
 
 test('侧栏页面引用与 CSS 内容匹配的版本，避免部署后继续复用旧样式', () => {
   const { createHash } = require('node:crypto');
-  for (const asset of ['style.css', 'site-structure.css']) {
+  for (const asset of ['style.css']) {
     const version = createHash('sha256')
       .update(fs.readFileSync(path.join(root, 'public/css', asset)))
       .digest('hex').slice(0, 12);

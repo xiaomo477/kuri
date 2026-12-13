@@ -16,25 +16,11 @@ const { createHash } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
 
-// 根据页面所属栏目显示导航状态，文章详情也归入博客栏目。
-hexo.extend.helper.register('site_nav_active', function (section) {
-  const currentPage = this.page || {};
-  const pagePath = '/' + String(currentPage.path || '').replace(/^\//, '').replace(/index\.html$/, '');
-  if (section === 'home') return pagePath === '/';
-  if (section === 'blog') {
-    return /^(archives|tags|categories|page)\//.test(pagePath.slice(1)) ||
-      currentPage.layout === 'post' || Boolean(this.is_post && this.is_post());
-  }
-  if (section === 'friends') return pagePath.startsWith('/friends/');
-  if (section === 'love') return /^\/(success|album|love)(\/|$)/.test(pagePath);
-  return false;
-});
-
 // 样式内容变化时更新 URL，避免 HTML 已更新但浏览器仍复用旧 CSS。
-hexo.extend.helper.register('theme_stylesheet_url', function (filename = 'style.css') {
-  const css = readFileSync(path.join(hexo.theme_dir, 'source/css', filename));
+hexo.extend.helper.register('theme_stylesheet_url', function () {
+  const css = readFileSync(path.join(hexo.theme_dir, 'source/css/style.css'));
   const version = createHash('sha256').update(css).digest('hex').slice(0, 12);
-  return this.url_for('/css/' + filename) + '?v=' + version;
+  return this.url_for('/css/style.css') + '?v=' + version;
 });
 
 hexo.extend.helper.register('is_external', function (url) {

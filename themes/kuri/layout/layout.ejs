@@ -11,9 +11,9 @@
   <link rel="canonical" href="<%= config.url %>" /> 
   <%- include('_partial/head-assets.ejs') %>
  </head> 
- <body class="site-home">
+ <body> 
    <%- include("_widget/cover.ejs") %>
-  <div class="mdui-appbar-with-toolbar mdui-theme-layout-auto mdui-loaded">
+  <div class="mdui-drawer-body-left mdui-appbar-with-toolbar mdui-theme-layout-auto mdui-loaded"> 
    <!-- background --> 
    <div id="bg" class="index_bg"></div> 
    <!-- main --> 
@@ -21,9 +21,35 @@
     
     <%- include("_partial/header.ejs") %> 
 
-    <div class="mdui-drawer mdui-drawer-close sidebar" id="main-drawer">
-     <%- include('_partial/sidebar-links.ejs') %>
-    </div>
+    <div class="mdui-drawer mdui-drawer-close sidebar" id="main-drawer"> 
+     <div class="mdui-list" mdui-collapse="{accordion: true}" style="margin-bottom: 75px;"> 
+      <% for (c in theme.sidebar) { %> 
+      <div class="
+                mdui-collapse-item
+                "> 
+       <div class="mdui-collapse-item-header mdui-list-item mdui-ripple"> 
+        <i class="
+                    mdui-list-item-icon
+                    mdui-icon
+                    material-icons
+                    <%= theme.sidebar_color[c][1] %>"><%= theme.sidebar_color[c][0] %></i>
+        <div class="mdui-list-item-content">
+         <%= c %>
+        </div> 
+        <i class="mdui-collapse-item-arrow mdui-icon material-icons">keyboard_arrow_down</i> 
+       </div>
+       <div class="mdui-collapse-item-body mdui-list">
+        <% for (d in theme.sidebar[c]) { %><% var navUrl = theme.sidebar[c][d][0]; %><% var iconSrc = sidebar_icon(navUrl); %>
+          <a href="<%= navUrl %>"<% if (is_external(navUrl)) { %> target="_blank" rel="noopener noreferrer"<% } %> mdui-tooltip="{content: '<%= theme.sidebar[c][d][1] %>'}" class="
+                        mdui-list-item
+                        mdui-ripple
+                        "><% if (iconSrc) { %><img class="sidebar-link-icon" src="<%= iconSrc %>" alt="" width="16" height="16" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /><% } %><span class="sidebar-link-label" title="<%= d %>"><%= d %></span></a>
+        <% } %>
+       </div>
+      </div> 
+      <% } %>
+     </div> 
+    </div> 
    </div> 
 
    <%- include("_partial/container.ejs") %> 

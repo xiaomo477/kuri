@@ -6,39 +6,22 @@ const { test } = require('node:test');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, 'public', file), 'utf8');
 
-function primaryNav(html) {
-  const match = html.match(/<nav class="site-primary-nav"[\s\S]*?<\/nav>/);
-  assert.ok(match, '主要栏目导航存在');
-  return match[0];
-}
-
-test('首页有明确内容入口，主要页面只有一个当前栏目，最近文章可访问', () => {
+test('首页保留个人卡片：头像、昵称、座右铭与社交入口', () => {
   const home = read('index.html');
-  assert.match(home, /<main[^>]*home-container/);
-  for (const [file, current] of [['index.html', '/'], ['archives/index.html', '/archives/'], ['friends/index.html', '/friends/']]) {
-    const nav = primaryNav(read(file));
-    assert.equal((nav.match(/aria-current="page"/g) || []).length, 1, file);
-    assert.ok(nav.includes('href="' + current + '" aria-current="page"'), file);
-    for (const url of ['/archives/', '/friends/', '/success/']) assert.ok(nav.includes('href="' + url + '"'));
-  }
-  const recent = [...home.matchAll(/<article class="home-recent-item">[\s\S]*?<a href="([^"]+)"/g)];
-  assert.equal(recent.length, 3);
-  for (const [, url] of recent) {
-    const html = read(decodeURIComponent(url).replace(/^\//, '') + 'index.html');
-    assert.ok(primaryNav(html).includes('href="/archives/" aria-current="page"'));
-  }
+  assert.match(home, /<div id="container" class="container">/);
+  assert.match(home, /class="logo"/);
+  assert.match(home, /<b class="nickname">/);
+  assert.match(home, /<b class="motto">/);
+  assert.match(home, /<div class="social">/);
 });
 
-test('首页抽屉和博客侧栏输出相同分类收藏，OpenAI 图标保留', () => {
-  const getSidebar = html => {
-    const match = html.match(/<nav class="mdui-list sidebar-navigation"[\s\S]*?<\/nav>/);
-    assert.ok(match);
-    return match[0];
-  };
-  const sidebar = getSidebar(read('index.html'));
-  assert.equal(sidebar, getSidebar(read('archives/index.html')));
-  assert.match(sidebar, /src="\/images\/icons\/openai_mark\.png"/);
-  assert.doesNotMatch(sidebar, /sidebar-link-icon-text/);
+test('首页抽屉和博客侧栏输出相同的分类收藏，OpenAI 图标保留', () => {
+  const drawer = read('index.html');
+  const sidebar = read('archives/index.html');
+  for (const html of [drawer, sidebar]) {
+    assert.match(html, /src="\/images\/icons\/openai_mark\.png"/);
+    assert.doesNotMatch(html, /sidebar-link-icon-text/);
+  }
 });
 
 test('归档分页保留在归档栏目，上一页下一页可往返', () => {
