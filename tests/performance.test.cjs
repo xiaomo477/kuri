@@ -171,12 +171,12 @@ test('相册使用全部缩略图，灯箱数据仍指向大图，视频不预�
   const html = read('public/album/index.html');
   const manifest = JSON.parse(read('source/_data/image_sizes.json'));
   const thumbs = [...html.matchAll(/<img src="(\/images\/album-thumbs\/[^"<>]+)"/g)];
-  assert.equal(thumbs.length, 77);
-  assert.equal(Object.keys(manifest).length, 77);
+  assert.equal(thumbs.length, 79);
+  assert.equal(Object.keys(manifest).length, 79);
   for (const match of thumbs) assert.ok(fs.existsSync(path.join(root, 'public', match[1])));
   assert.doesNotMatch(html, /preload="metadata"/);
   assert.equal((html.match(/<video src=[^>]+preload="none"/g) || []).length, 11);
   const data = JSON.parse(/id="lp-photo-data" type="application\/json">([\s\S]*?)<\/script>/.exec(html)[1]);
-  assert.equal(data.length, 88);
+  assert.equal(data.length, 90);
   assert.ok(data.every(p => p.src.startsWith('/images/love/')));
 });

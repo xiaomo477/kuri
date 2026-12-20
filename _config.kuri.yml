@@ -440,6 +440,14 @@ love:
   # 整段留空（album: []）则退回自动扫描 source/images/love/ 平铺显示
   # 没写进任何分组的图，会自动收进末尾「还没分组」那一栏
   album:
+    - date: "2026-12-20"
+      title: 绍汇大虾
+      photos:
+        - img: /images/love/绍汇大虾（12.20）.jpg
+          caption: ""
+        - img: /images/love/绍汇大虾2（12.20）.jpg
+          caption: ""
+
     - date: "2026-12-11"
       title: 生煎 / 草莓糖葫芦 / 眼镜蛇
       photos:
